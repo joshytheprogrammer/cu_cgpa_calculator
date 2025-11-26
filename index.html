@@ -735,7 +735,7 @@
       cgpaDisplay.classList.add('cgpa-updated');
 
       // Scroll to results
-      resultSection.scrollIntoView({ behavior: 'smooth' });
+      // resultSection.scrollIntoView({ behavior: 'smooth' });
     }
 
     // Autosave and Auto-recalculate Functions
@@ -767,44 +767,44 @@
       localStorage.setItem('cgpaCalculatorData', JSON.stringify(data));
     }
 
-    function loadFromLocalStorage() {
-      const savedData = localStorage.getItem('cgpaCalculatorData');
-      if (!savedData) return false;
+    // function loadFromLocalStorage() {
+    //   const savedData = localStorage.getItem('cgpaCalculatorData');
+    //   if (!savedData) return false;
 
-      try {
-        const data = JSON.parse(savedData);
-        semesterCount = data.semesterCount || 2;
-        courseCounters = data.courseCounters || { 1: 0, 2: 0 };
+    //   try {
+    //     const data = JSON.parse(savedData);
+    //     semesterCount = data.semesterCount || 2;
+    //     courseCounters = data.courseCounters || { 1: 0, 2: 0 };
 
-        // Ensure we have the right number of semesters
-        while (document.querySelectorAll('.semester-section').length < semesterCount) {
-          addSemester();
-        }
+    //     // Ensure we have the right number of semesters
+    //     while (document.querySelectorAll('.semester-section').length < semesterCount) {
+    //       addSemester();
+    //     }
 
-        // Restore course data
-        for (let i = 1; i <= semesterCount; i++) {
-          const container = document.getElementById(`courses-${i}`);
-          if (container && data.courses[i]) {
-            container.innerHTML = ''; // Clear existing
-            courseCounters[i] = 0;
+    //     // Restore course data
+    //     for (let i = 1; i <= semesterCount; i++) {
+    //       const container = document.getElementById(`courses-${i}`);
+    //       if (container && data.courses[i]) {
+    //         container.innerHTML = ''; // Clear existing
+    //         courseCounters[i] = 0;
 
-            data.courses[i].forEach(courseData => {
-              addCourseWithValues(i, courseData.title, courseData.code, courseData.units, courseData.grade);
-            });
-          }
-        }
+    //         data.courses[i].forEach(courseData => {
+    //           addCourseWithValues(i, courseData.title, courseData.code, courseData.units, courseData.grade);
+    //         });
+    //       }
+    //     }
 
-        // Recalculate all semester GPAs
-        for (let i = 1; i <= semesterCount; i++) {
-          calculateSemesterGPA(i);
-        }
+    //     // Recalculate all semester GPAs
+    //     for (let i = 1; i <= semesterCount; i++) {
+    //       calculateSemesterGPA(i);
+    //     }
 
-        return true;
-      } catch (error) {
-        console.error('Error loading data:', error);
-        return false;
-      }
-    }
+    //     return true;
+    //   } catch (error) {
+    //     console.error('Error loading data:', error);
+    //     return false;
+    //   }
+    // }
 
     function autoRecalculate() {
       // Auto-calculate CGPA if there's any data
@@ -984,14 +984,14 @@
     // Add initial courses to first two semesters
     window.onload = function () {
       // Try to load from localStorage first
-      const loaded = loadFromLocalStorage();
+      // const loaded = loadFromLocalStorage();
 
       if (!loaded) {
         // If no saved data, add initial courses
-        addCourse(1);
-        addCourse(1);
-        addCourse(2);
-        addCourse(2);
+        // addCourse(1);
+        // addCourse(1);
+        // addCourse(2);
+        // addCourse(2);
       }
     };
 
