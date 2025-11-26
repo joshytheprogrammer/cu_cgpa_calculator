@@ -255,6 +255,124 @@
       font-size: 1.1rem;
     }
 
+    /* Disclaimer Section */
+    .disclaimer {
+      background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 152, 0, 0.15));
+      border-left: 4px solid #ff9800;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .disclaimer strong {
+      color: #ff6f00;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    /* Enhanced CGPA Display */
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .cgpa-updated {
+      animation: pulse 0.5s ease-in-out;
+    }
+
+    .result-section.sticky {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+    }
+
+    /* Semester Action Buttons */
+    .semester-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+      padding: 15px;
+      background: rgba(26, 42, 108, 0.05);
+      border-radius: 8px;
+    }
+
+    .btn-simulate {
+      background: linear-gradient(to right, #00c853, #00e676);
+      color: white;
+    }
+
+    .btn-simulate:hover {
+      background: linear-gradient(to right, #00b248, #00d66a);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 200, 83, 0.3);
+    }
+
+    .btn-clear {
+      background: linear-gradient(to right, #ffa726, #fb8c00);
+      color: white;
+    }
+
+    .btn-clear:hover {
+      background: linear-gradient(to right, #ff9800, #f57c00);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 167, 38, 0.3);
+    }
+
+    .btn-randomize {
+      background: linear-gradient(to right, #ab47bc, #8e24aa);
+      color: white;
+    }
+
+    .btn-randomize:hover {
+      background: linear-gradient(to right, #9c27b0, #7b1fa2);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(171, 71, 188, 0.3);
+    }
+
+    .btn-auto45 {
+      background: linear-gradient(to right, #42a5f5, #1e88e5);
+      color: white;
+    }
+
+    .btn-auto45:hover {
+      background: linear-gradient(to right, #2196f3, #1976d2);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(66, 165, 245, 0.3);
+    }
+
+    .btn-global {
+      background: linear-gradient(to right, #5c6bc0, #3f51b5);
+      color: white;
+      margin: 5px;
+    }
+
+    .btn-global:hover {
+      background: linear-gradient(to right, #3f51b5, #303f9f);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(92, 107, 192, 0.3);
+    }
+
+    .global-actions {
+      text-align: center;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(92, 107, 192, 0.1);
+      border-radius: 10px;
+    }
+
     @media (max-width: 768px) {
       .course-row {
         grid-template-columns: 1fr;
@@ -291,6 +409,15 @@
 <body>
   <div class="container">
     <h1>Covenant University CGPA Calculator</h1>
+
+    <div class="disclaimer">
+      <strong>⚠️ Important Notice</strong>
+      This calculator uses AI-powered PDF parsing which may occasionally make errors when extracting course information
+      and grades.
+      Please <strong>always verify</strong> that the semester GPAs shown match your official transcript to ensure
+      accuracy.
+      The autosave feature stores your data locally in your browser.
+    </div>
 
     <div style="text-align: center; margin-bottom: 20px;">
       <input type="file" id="pdf-upload" accept=".pdf" style="display: none;" onchange="handleFileUpload(event)">
@@ -348,6 +475,12 @@
           <span>▼</span>
         </div>
         <div class="semester-content" id="semester-1">
+          <div class="semester-actions">
+            <button class="btn btn-simulate" onclick="simulate50(1)">🌟 Simulate 5.0</button>
+            <button class="btn btn-auto45" onclick="simulate45(1)">⭐ Auto 4.5</button>
+            <button class="btn btn-randomize" onclick="randomizeGrades(1)">🎲 Randomize</button>
+            <button class="btn btn-clear" onclick="clearGrades(1)">🧹 Clear Grades</button>
+          </div>
           <div class="course-row header">
             <div>Course Title</div>
             <div>Course Code</div>
@@ -367,6 +500,12 @@
           <span>▼</span>
         </div>
         <div class="semester-content" id="semester-2">
+          <div class="semester-actions">
+            <button class="btn btn-simulate" onclick="simulate50(2)">🌟 Simulate 5.0</button>
+            <button class="btn btn-auto45" onclick="simulate45(2)">⭐ Auto 4.5</button>
+            <button class="btn btn-randomize" onclick="randomizeGrades(2)">🎲 Randomize</button>
+            <button class="btn btn-clear" onclick="clearGrades(2)">🧹 Clear Grades</button>
+          </div>
           <div class="course-row header">
             <div>Course Title</div>
             <div>Course Code</div>
@@ -403,7 +542,14 @@
       </div>
     </div>
 
-    <button class="btn btn-add" onclick="addSemester()">+ Add New Semester</button>
+    <div class="global-actions">
+      <h3 style="margin-bottom: 15px; color: #1a2a6c;">Data Management</h3>
+      <button class="btn btn-add" onclick="addSemester()">+ Add New Semester</button>
+      <button class="btn btn-global" onclick="exportData()">💾 Export Data</button>
+      <button class="btn btn-global" onclick="importData()">📂 Import Data</button>
+      <button class="btn btn-remove" onclick="clearAllData()">🗑️ Clear All Data</button>
+      <input type="file" id="import-file" accept=".json" style="display: none;" onchange="handleImportFile(event)">
+    </div>
   </div>
 
   <!-- PDF.js CDN -->
@@ -470,11 +616,15 @@
             `;
 
       document.getElementById(`courses-${semesterId}`).appendChild(courseRow);
+      attachInputListeners(courseRow);
     }
 
     function removeCourse(courseId) {
       document.getElementById(courseId).remove();
-      calculateSemesterGPA(parseInt(courseId.split('s')[1]));
+      const semesterId = parseInt(courseId.split('s')[1]);
+      calculateSemesterGPA(semesterId);
+      saveToLocalStorage();
+      autoRecalculate();
     }
 
     function addSemester() {
@@ -493,6 +643,12 @@
                     <span>▼</span>
                 </div>
                 <div class="semester-content" id="semester-${semesterCount}">
+                    <div class="semester-actions">
+                      <button class="btn btn-simulate" onclick="simulate50(${semesterCount})">🌟 Simulate 5.0</button>
+                      <button class="btn btn-auto45" onclick="simulate45(${semesterCount})">⭐ Auto 4.5</button>
+                      <button class="btn btn-randomize" onclick="randomizeGrades(${semesterCount})">🎲 Randomize</button>
+                      <button class="btn btn-clear" onclick="clearGrades(${semesterCount})">🧹 Clear Grades</button>
+                    </div>
                     <div class="course-row header">
                         <div>Course Title</div>
                         <div>Course Code</div>
@@ -526,7 +682,10 @@
       });
 
       const gpa = totalUnits > 0 ? (totalPoints / totalUnits).toFixed(2) : '0.00';
-      document.getElementById(`gpa-${semesterId}`).textContent = `Semester GPA: ${gpa}`;
+      const gpaElement = document.getElementById(`gpa-${semesterId}`);
+      if (gpaElement) {
+        gpaElement.textContent = `Semester GPA: ${gpa}`;
+      }
 
       return { totalUnits, totalPoints };
     }
@@ -565,19 +724,275 @@
       document.getElementById('total-points').textContent = grandTotalPoints;
       document.getElementById('semester-count').textContent = activeSemesters;
 
-      // Show result section
-      document.getElementById('result-section').classList.remove('hidden');
+      // Show result section with animation
+      const resultSection = document.getElementById('result-section');
+      resultSection.classList.remove('hidden');
+
+      // Add pulse animation
+      const cgpaDisplay = document.getElementById('cgpa-display');
+      cgpaDisplay.classList.remove('cgpa-updated');
+      void cgpaDisplay.offsetWidth; // Trigger reflow
+      cgpaDisplay.classList.add('cgpa-updated');
 
       // Scroll to results
-      document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+      resultSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Autosave and Auto-recalculate Functions
+    function saveToLocalStorage() {
+      const data = {
+        semesterCount: semesterCount,
+        courseCounters: courseCounters,
+        courses: {}
+      };
+
+      // Save all course data for each semester
+      for (let i = 1; i <= semesterCount; i++) {
+        const courses = document.querySelectorAll(`#courses-${i} .course-row`);
+        data.courses[i] = [];
+
+        courses.forEach(course => {
+          const inputs = course.querySelectorAll('input, select');
+          if (inputs.length >= 4) {
+            data.courses[i].push({
+              title: inputs[0].value,
+              code: inputs[1].value,
+              units: inputs[2].value,
+              grade: inputs[3].value
+            });
+          }
+        });
+      }
+
+      localStorage.setItem('cgpaCalculatorData', JSON.stringify(data));
+    }
+
+    function loadFromLocalStorage() {
+      const savedData = localStorage.getItem('cgpaCalculatorData');
+      if (!savedData) return false;
+
+      try {
+        const data = JSON.parse(savedData);
+        semesterCount = data.semesterCount || 2;
+        courseCounters = data.courseCounters || { 1: 0, 2: 0 };
+
+        // Ensure we have the right number of semesters
+        while (document.querySelectorAll('.semester-section').length < semesterCount) {
+          addSemester();
+        }
+
+        // Restore course data
+        for (let i = 1; i <= semesterCount; i++) {
+          const container = document.getElementById(`courses-${i}`);
+          if (container && data.courses[i]) {
+            container.innerHTML = ''; // Clear existing
+            courseCounters[i] = 0;
+
+            data.courses[i].forEach(courseData => {
+              addCourseWithValues(i, courseData.title, courseData.code, courseData.units, courseData.grade);
+            });
+          }
+        }
+
+        // Recalculate all semester GPAs
+        for (let i = 1; i <= semesterCount; i++) {
+          calculateSemesterGPA(i);
+        }
+
+        return true;
+      } catch (error) {
+        console.error('Error loading data:', error);
+        return false;
+      }
+    }
+
+    function autoRecalculate() {
+      // Auto-calculate CGPA if there's any data
+      let hasData = false;
+      for (let i = 1; i <= semesterCount; i++) {
+        const courses = document.querySelectorAll(`#courses-${i} .course-row`);
+        if (courses.length > 0) {
+          hasData = true;
+          break;
+        }
+      }
+
+      if (hasData) {
+        calculateCGPA();
+      }
+    }
+
+    function attachInputListeners(courseRow) {
+      const inputs = courseRow.querySelectorAll('input, select');
+      inputs.forEach((input, index) => {
+        // Add listener for grade (select) and credit unit (input[2])
+        if (index === 2 || index === 3) {
+          input.addEventListener('change', () => {
+            saveToLocalStorage();
+            const semesterMatch = courseRow.id.match(/s(\d+)/);
+            if (semesterMatch) {
+              calculateSemesterGPA(parseInt(semesterMatch[1]));
+            }
+            autoRecalculate();
+          });
+        }
+
+        // Check for CIT course code
+        if (index === 1) {
+          input.addEventListener('input', () => {
+            const code = input.value.toUpperCase();
+            if (code.includes('CIT')) {
+              const unitInput = inputs[2];
+              if (unitInput.value === '' || unitInput.value === '0') {
+                unitInput.value = '0';
+              }
+            }
+            saveToLocalStorage();
+          });
+        }
+
+        // Save on any input change
+        input.addEventListener('input', () => {
+          saveToLocalStorage();
+        });
+      });
+    }
+
+    // Semester UX Functions
+    function simulate50(semesterId) {
+      const courses = document.querySelectorAll(`#courses-${semesterId} .course-row`);
+      courses.forEach(course => {
+        const gradeSelect = course.querySelectorAll('select')[0];
+        if (gradeSelect) {
+          setGrade(gradeSelect, 'A');
+        }
+      });
+      calculateSemesterGPA(semesterId);
+      saveToLocalStorage();
+      autoRecalculate();
+    }
+
+    function clearGrades(semesterId) {
+      const courses = document.querySelectorAll(`#courses-${semesterId} .course-row`);
+      courses.forEach(course => {
+        const gradeSelect = course.querySelectorAll('select')[0];
+        if (gradeSelect) {
+          gradeSelect.selectedIndex = 0; // Select "Select Grade"
+        }
+      });
+      calculateSemesterGPA(semesterId);
+      saveToLocalStorage();
+      autoRecalculate();
+    }
+
+    function randomizeGrades(semesterId) {
+      const grades = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const courses = document.querySelectorAll(`#courses-${semesterId} .course-row`);
+      courses.forEach(course => {
+        const gradeSelect = course.querySelectorAll('select')[0];
+        if (gradeSelect) {
+          const randomGrade = grades[Math.floor(Math.random() * grades.length)];
+          setGrade(gradeSelect, randomGrade);
+        }
+      });
+      calculateSemesterGPA(semesterId);
+      saveToLocalStorage();
+      autoRecalculate();
+    }
+
+    function simulate45(semesterId) {
+      const courses = document.querySelectorAll(`#courses-${semesterId} .course-row`);
+      let totalUnits = 0;
+
+      // First, count total units
+      courses.forEach(course => {
+        const inputs = course.querySelectorAll('input');
+        const units = parseInt(inputs[2].value) || 0;
+        totalUnits += units;
+      });
+
+      // Need mix of A (5.0) and B (4.0) to get 4.5
+      // Formula: (5*x + 4*y) / (x+y) = 4.5 where x+y = totalUnits
+      // Solving: x = y, so 50% A's and 50% B's
+      let assignedUnits = 0;
+      const halfUnits = totalUnits / 2;
+
+      courses.forEach(course => {
+        const inputs = course.querySelectorAll('input');
+        const gradeSelect = course.querySelectorAll('select')[0];
+        const units = parseInt(inputs[2].value) || 0;
+
+        if (gradeSelect && units > 0) {
+          // Assign A's until we hit half, then B's
+          const grade = assignedUnits < halfUnits ? 'A' : 'B';
+          setGrade(gradeSelect, grade);
+          assignedUnits += units;
+        }
+      });
+
+      calculateSemesterGPA(semesterId);
+      saveToLocalStorage();
+      autoRecalculate();
+    }
+
+    // Global Data Management Functions
+    function clearAllData() {
+      if (confirm('⚠️ Are you sure you want to clear ALL data? This cannot be undone!')) {
+        localStorage.removeItem('cgpaCalculatorData');
+        location.reload();
+      }
+    }
+
+    function exportData() {
+      const data = localStorage.getItem('cgpaCalculatorData');
+      if (!data) {
+        alert('No data to export. Please enter some course information first.');
+        return;
+      }
+
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cgpa_data_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData() {
+      document.getElementById('import-file').click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          localStorage.setItem('cgpaCalculatorData', JSON.stringify(data));
+          location.reload();
+        } catch (error) {
+          alert('Error importing data. Please ensure the file is a valid CGPA data export.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = ''; // Reset input
     }
 
     // Add initial courses to first two semesters
     window.onload = function () {
-      addCourse(1);
-      addCourse(1);
-      addCourse(2);
-      addCourse(2);
+      // Try to load from localStorage first
+      const loaded = loadFromLocalStorage();
+
+      if (!loaded) {
+        // If no saved data, add initial courses
+        addCourse(1);
+        addCourse(1);
+        addCourse(2);
+        addCourse(2);
+      }
     };
 
     // PDF Parsing Logic
@@ -693,9 +1108,14 @@
       });
     }
 
-    function addCourseWithValues(semesterId, title, code, units) {
+    function addCourseWithValues(semesterId, title, code, units, grade = '') {
       courseCounters[semesterId]++;
       const courseId = `s${semesterId}c${courseCounters[semesterId]}`;
+
+      // Auto-detect CIT course and set units to 0
+      if (code.toUpperCase().includes('CIT') && (units === '' || units === undefined)) {
+        units = '0';
+      }
 
       const courseRow = document.createElement('div');
       courseRow.className = 'course-row';
@@ -717,6 +1137,14 @@
             `;
 
       document.getElementById(`courses-${semesterId}`).appendChild(courseRow);
+
+      // Set grade if provided
+      if (grade) {
+        const gradeSelect = courseRow.querySelectorAll('select')[0];
+        setGrade(gradeSelect, grade);
+      }
+
+      attachInputListeners(courseRow);
     }
     // Transcript Upload Logic
     async function handleTranscriptUpload(event) {
