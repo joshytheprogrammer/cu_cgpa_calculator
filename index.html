@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Covenant University CGPA Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #2d388a, #00b4db);
+      padding: 20px;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1a2a6c;
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .info-section {
+      background: rgba(26, 42, 108, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(26, 42, 108, 0.2);
+    }
+
+    .grade-info {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      gap: 10px;
+    }
+
+    .grade-item {
+      text-align: center;
+      padding: 10px 15px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 8px;
+      min-width: 100px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .grade-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .grade-item strong {
+      display: block;
+      color: #1a2a6c;
+      font-size: 1.2rem;
+    }
+
+    .grade-item span {
+      color: #2d388a;
+      font-size: 0.9rem;
+    }
+
+    .semester-section {
+      margin-bottom: 30px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .semester-header {
+      background: linear-gradient(to right, #1a2a6c, #2d388a);
+      color: white;
+      padding: 15px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .semester-header:hover {
+      background: linear-gradient(to right, #152057, #252e75);
+    }
+
+    .semester-header h2 {
+      font-size: 1.3rem;
+    }
+
+    .semester-header span {
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .semester-content {
+      padding: 20px;
+      background: white;
+      border-left: 1px solid rgba(26, 42, 108, 0.1);
+      border-right: 1px solid rgba(26, 42, 108, 0.1);
+      border-bottom: 1px solid rgba(26, 42, 108, 0.1);
+    }
+
+    .course-row {
+      display: grid;
+      grid-template-columns: 3fr 1fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .course-row.header {
+      font-weight: bold;
+      color: #1a2a6c;
+      background: rgba(26, 42, 108, 0.05);
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    input,
+    select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #2d388a;
+      box-shadow: 0 0 0 2px rgba(45, 56, 138, 0.2);
+      outline: none;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .btn-add {
+      background: linear-gradient(to right, #00b4db, #0083b0);
+      color: white;
+    }
+
+    .btn-add:hover {
+      background: linear-gradient(to right, #0099c7, #006a8e);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 180, 219, 0.3);
+    }
+
+    .btn-remove {
+      background: linear-gradient(to right, #ff416c, #ff4b2b);
+      color: white;
+    }
+
+    .btn-remove:hover {
+      background: linear-gradient(to right, #e03a5f, #e04427);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 65, 108, 0.3);
+    }
+
+    .btn-calculate {
+      background: linear-gradient(to right, #1a2a6c, #2d388a);
+      color: white;
+      font-size: 16px;
+      padding: 15px 30px;
+      display: block;
+      margin: 20px auto;
+    }
+
+    .btn-calculate:hover {
+      background: linear-gradient(to right, #152057, #252e75);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(26, 42, 108, 0.3);
+    }
+
+    .result-section {
+      background: linear-gradient(135deg, rgba(26, 42, 108, 0.9), rgba(45, 56, 138, 0.9));
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-top: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .cgpa-display {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin: 10px 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .class-display {
+      font-size: 1.8rem;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .summary-item {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 15px;
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .summary-item strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .semester-gpa {
+      font-weight: bold;
+      color: #1a2a6c;
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .course-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .course-row.header {
+        display: none;
+      }
+
+      .course-row>* {
+        margin-bottom: 5px;
+      }
+
+      .course-row>*:before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: inline-block;
+        width: 120px;
+        color: #1a2a6c;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .cgpa-display {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Covenant University CGPA Calculator</h1>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+      <input type="file" id="pdf-upload" accept=".pdf" style="display: none;" onchange="handleFileUpload(event)">
+      <label for="pdf-upload" id="btn-upload-label" class="btn"
+        style="background: linear-gradient(to right, #8e2de2, #4a00e0); color: white; padding: 12px 25px; display: inline-block; cursor: pointer;">
+        📄 Upload Course Structure (PDF)
+      </label>
+      <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Automatically extract course codes and units</p>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+      <input type="file" id="transcript-upload" accept=".pdf" style="display: none;"
+        onchange="handleTranscriptUpload(event)">
+      <label for="transcript-upload" id="btn-transcript-label" class="btn"
+        style="background: linear-gradient(to right, #11998e, #38ef7d); color: white; padding: 12px 25px; display: inline-block; cursor: pointer;">
+        📄 Upload Result/Transcript (PDF)
+      </label>
+      <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Automatically map grades to courses</p>
+    </div>
+
+    <div class="info-section">
+      <h3>Grading System</h3>
+      <div class="grade-info">
+        <div class="grade-item">
+          <strong>A</strong>
+          <span>5 points</span>
+        </div>
+        <div class="grade-item">
+          <strong>B</strong>
+          <span>4 points</span>
+        </div>
+        <div class="grade-item">
+          <strong>C</strong>
+          <span>3 points</span>
+        </div>
+        <div class="grade-item">
+          <strong>D</strong>
+          <span>2 points</span>
+        </div>
+        <div class="grade-item">
+          <strong>E</strong>
+          <span>1 point</span>
+        </div>
+        <div class="grade-item">
+          <strong>F</strong>
+          <span>0 points</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="semesters-container">
+      <div class="semester-section" data-semester="1">
+        <div class="semester-header" onclick="toggleSemester(1)">
+          <h2>100 Level - Alpha Semester</h2>
+          <span>▼</span>
+        </div>
+        <div class="semester-content" id="semester-1">
+          <div class="course-row header">
+            <div>Course Title</div>
+            <div>Course Code</div>
+            <div>Credit Unit</div>
+            <div>Grade</div>
+            <div>Action</div>
+          </div>
+          <div id="courses-1"></div>
+          <button class="btn btn-add" onclick="addCourse(1)">+ Add Course</button>
+          <div class="semester-gpa" id="gpa-1"></div>
+        </div>
+      </div>
+
+      <div class="semester-section" data-semester="2">
+        <div class="semester-header" onclick="toggleSemester(2)">
+          <h2>100 Level - Omega Semester</h2>
+          <span>▼</span>
+        </div>
+        <div class="semester-content" id="semester-2">
+          <div class="course-row header">
+            <div>Course Title</div>
+            <div>Course Code</div>
+            <div>Credit Unit</div>
+            <div>Grade</div>
+            <div>Action</div>
+          </div>
+          <div id="courses-2"></div>
+          <button class="btn btn-add" onclick="addCourse(2)">+ Add Course</button>
+          <div class="semester-gpa" id="gpa-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-calculate" onclick="calculateCGPA()">Calculate CGPA</button>
+
+    <div id="result-section" class="result-section hidden">
+      <h2>Your CGPA Result</h2>
+      <div class="cgpa-display" id="cgpa-display">0.00</div>
+      <div class="class-display" id="class-display"></div>
+      <div class="summary">
+        <div class="summary-item">
+          <strong>Total Credit Units</strong>
+          <div id="total-units">0</div>
+        </div>
+        <div class="summary-item">
+          <strong>Total Quality Points</strong>
+          <div id="total-points">0</div>
+        </div>
+        <div class="summary-item">
+          <strong>Number of Semesters</strong>
+          <div id="semester-count">0</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-add" onclick="addSemester()">+ Add New Semester</button>
+  </div>
+
+  <!-- PDF.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  </script>
+
+  <script>
+    let semesterCount = 2;
+    let courseCounters = { 1: 0, 2: 0 };
+
+    const gradePoints = {
+      'A': 5,
+      'B': 4,
+      'C': 3,
+      'D': 2,
+      'E': 1,
+      'F': 0
+    };
+
+    const levelNames = {
+      1: '100 Level',
+      2: '200 Level',
+      3: '300 Level',
+      4: '400 Level',
+      5: '500 Level'
+    };
+
+    function toggleSemester(semesterId) {
+      const content = document.getElementById(`semester-${semesterId}`);
+      const arrow = document.querySelector(`[data-semester="${semesterId}"] .semester-header span`);
+
+      if (content.style.display === 'none') {
+        content.style.display = 'block';
+        arrow.textContent = '▼';
+      } else {
+        content.style.display = 'none';
+        arrow.textContent = '▶';
+      }
+    }
+
+    function addCourse(semesterId) {
+      courseCounters[semesterId]++;
+      const courseId = `s${semesterId}c${courseCounters[semesterId]}`;
+
+      const courseRow = document.createElement('div');
+      courseRow.className = 'course-row';
+      courseRow.id = courseId;
+      courseRow.innerHTML = `
+                <input type="text" placeholder="Course Title" data-label="Course Title:">
+                <input type="text" placeholder="Course Code" data-label="Course Code:">
+                <input type="number" placeholder="Units" min="0" max="6" step="1" data-label="Credit Unit:">
+                <select data-label="Grade:">
+                    <option value="">Select Grade</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                </select>
+                <button class="btn btn-remove" onclick="removeCourse('${courseId}')">Remove</button>
+            `;
+
+      document.getElementById(`courses-${semesterId}`).appendChild(courseRow);
+    }
+
+    function removeCourse(courseId) {
+      document.getElementById(courseId).remove();
+      calculateSemesterGPA(parseInt(courseId.split('s')[1]));
+    }
+
+    function addSemester() {
+      semesterCount++;
+      courseCounters[semesterCount] = 0;
+
+      const level = Math.ceil(semesterCount / 2);
+      const semesterType = semesterCount % 2 === 1 ? 'Alpha' : 'Omega';
+
+      const semesterSection = document.createElement('div');
+      semesterSection.className = 'semester-section';
+      semesterSection.setAttribute('data-semester', semesterCount);
+      semesterSection.innerHTML = `
+                <div class="semester-header" onclick="toggleSemester(${semesterCount})">
+                    <h2>${levelNames[level]} - ${semesterType} Semester</h2>
+                    <span>▼</span>
+                </div>
+                <div class="semester-content" id="semester-${semesterCount}">
+                    <div class="course-row header">
+                        <div>Course Title</div>
+                        <div>Course Code</div>
+                        <div>Credit Unit</div>
+                        <div>Grade</div>
+                        <div>Action</div>
+                    </div>
+                    <div id="courses-${semesterCount}"></div>
+                    <button class="btn btn-add" onclick="addCourse(${semesterCount})">+ Add Course</button>
+                    <div class="semester-gpa" id="gpa-${semesterCount}"></div>
+                </div>
+            `;
+
+      document.getElementById('semesters-container').appendChild(semesterSection);
+    }
+
+    function calculateSemesterGPA(semesterId) {
+      const courses = document.querySelectorAll(`#courses-${semesterId} .course-row`);
+      let totalUnits = 0;
+      let totalPoints = 0;
+
+      courses.forEach(course => {
+        const inputs = course.querySelectorAll('input, select');
+        const units = parseInt(inputs[2].value) || 0;
+        const grade = inputs[3].value;
+
+        if (units > 0 && grade && gradePoints[grade]) {
+          totalUnits += units;
+          totalPoints += units * gradePoints[grade];
+        }
+      });
+
+      const gpa = totalUnits > 0 ? (totalPoints / totalUnits).toFixed(2) : '0.00';
+      document.getElementById(`gpa-${semesterId}`).textContent = `Semester GPA: ${gpa}`;
+
+      return { totalUnits, totalPoints };
+    }
+
+    function getClassOfDegree(cgpa) {
+      if (cgpa >= 4.50) return 'First Class Honours';
+      else if (cgpa >= 3.50) return 'Second Class Honours (Upper Division)';
+      else if (cgpa >= 2.50) return 'Second Class Honours (Lower Division)';
+      else if (cgpa >= 1.50) return 'Third Class Honours';
+      else return 'Pass';
+    }
+
+    function calculateCGPA() {
+      let grandTotalUnits = 0;
+      let grandTotalPoints = 0;
+      let activeSemesters = 0;
+
+      // Calculate semester GPAs and accumulate totals
+      for (let i = 1; i <= semesterCount; i++) {
+        const semesterResult = calculateSemesterGPA(i);
+        if (semesterResult.totalUnits > 0) {
+          grandTotalUnits += semesterResult.totalUnits;
+          grandTotalPoints += semesterResult.totalPoints;
+          activeSemesters++;
+        }
+      }
+
+      // Calculate CGPA
+      const cgpa = grandTotalUnits > 0 ? (grandTotalPoints / grandTotalUnits).toFixed(2) : '0.00';
+      const classOfDegree = getClassOfDegree(parseFloat(cgpa));
+
+      // Display results
+      document.getElementById('cgpa-display').textContent = cgpa;
+      document.getElementById('class-display').textContent = classOfDegree;
+      document.getElementById('total-units').textContent = grandTotalUnits;
+      document.getElementById('total-points').textContent = grandTotalPoints;
+      document.getElementById('semester-count').textContent = activeSemesters;
+
+      // Show result section
+      document.getElementById('result-section').classList.remove('hidden');
+
+      // Scroll to results
+      document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Add initial courses to first two semesters
+    window.onload = function () {
+      addCourse(1);
+      addCourse(1);
+      addCourse(2);
+      addCourse(2);
+    };
+
+    // PDF Parsing Logic
+    async function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const loadingBtn = document.getElementById('btn-upload-label');
+      const originalText = loadingBtn.textContent;
+      loadingBtn.textContent = 'Processing...';
+      loadingBtn.style.opacity = '0.7';
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+
+        let fullText = '';
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const textContent = await page.getTextContent();
+          const pageText = textContent.items.map(item => item.str).join(' ');
+          fullText += pageText + '\n';
+        }
+
+        parseAndPopulateCourses(fullText);
+        alert('Course structure imported successfully!');
+      } catch (error) {
+        console.error('Error parsing PDF:', error);
+        alert('Error parsing PDF. Please ensure it is a valid PDF file.');
+      } finally {
+        loadingBtn.textContent = originalText;
+        loadingBtn.style.opacity = '1';
+        event.target.value = ''; // Reset input
+      }
+    }
+
+    function parseAndPopulateCourses(text) {
+      // Regex to identify semester headers
+      // Example: "100 Level In Alpha Semester"
+      const semesterHeaderRegex = /(\d{3})\s+Level\s+(?:In\s+)?(Alpha|Omega)\s+Semester/gi;
+
+      const headerMatches = [...text.matchAll(semesterHeaderRegex)];
+
+      if (headerMatches.length === 0) {
+        // Fallback to old logic if no headers found
+        console.log("No semester headers found, falling back to simple parsing.");
+        const courseRegex = /([A-Z]{3}\s?\d{3})\s+(.+?)\s+(\d)\s*(C|E|R)?/gi;
+        const matches = [...text.matchAll(courseRegex)];
+        if (matches.length > 0) {
+          // Create a new semester for this dump
+          addSemester();
+          processMatchesForSemester(matches, semesterCount);
+        } else {
+          alert('No courses or semester headers found. The PDF format might not be recognized.');
+        }
+        return;
+      }
+
+      // Process each section
+      for (let i = 0; i < headerMatches.length; i++) {
+        const match = headerMatches[i];
+        const level = parseInt(match[1]);
+        const type = match[2]; // Alpha or Omega
+        const startIndex = match.index + match[0].length;
+        const endIndex = (i < headerMatches.length - 1) ? headerMatches[i + 1].index : text.length;
+
+        const sectionText = text.substring(startIndex, endIndex);
+
+        // Calculate target semester ID
+        // 100 Level Alpha -> 1
+        // 100 Level Omega -> 2
+        // 200 Level Alpha -> 3
+        // Formula: (Level/100 - 1) * 2 + (Type === 'Alpha' ? 1 : 2)
+        const targetSemesterId = ((level / 100) - 1) * 2 + (type === 'Alpha' ? 1 : 2);
+
+        ensureSemesterExists(targetSemesterId);
+
+        // Extract courses from this section
+        const courseRegex = /([A-Z]{3}\s?\d{3})\s+(.+?)\s+(\d)\s*(C|E|R)?/gi;
+        const courseMatches = [...sectionText.matchAll(courseRegex)];
+
+        // Fallback regex if first one fails
+        if (courseMatches.length === 0) {
+          const fallbackRegex = /([A-Z]{3}\s?\d{3})\s+(.+?)\s+(\d)/gi;
+          const fallbackMatches = [...sectionText.matchAll(fallbackRegex)];
+          processMatchesForSemester(fallbackMatches, targetSemesterId);
+        } else {
+          processMatchesForSemester(courseMatches, targetSemesterId);
+        }
+      }
+    }
+
+    function ensureSemesterExists(targetId) {
+      while (semesterCount < targetId) {
+        addSemester();
+      }
+    }
+
+    function processMatchesForSemester(matches, semesterId) {
+      // Clear existing courses in this semester to avoid duplicates if re-uploading
+      const container = document.getElementById(`courses-${semesterId}`);
+      if (container) {
+        container.innerHTML = '';
+        courseCounters[semesterId] = 0;
+      }
+
+      matches.forEach(match => {
+        const code = match[1].trim();
+        const title = match[2].trim();
+        const units = match[3].trim();
+
+        addCourseWithValues(semesterId, title, code, units);
+      });
+    }
+
+    function addCourseWithValues(semesterId, title, code, units) {
+      courseCounters[semesterId]++;
+      const courseId = `s${semesterId}c${courseCounters[semesterId]}`;
+
+      const courseRow = document.createElement('div');
+      courseRow.className = 'course-row';
+      courseRow.id = courseId;
+      courseRow.innerHTML = `
+                <input type="text" placeholder="Course Title" data-label="Course Title:" value="${title}">
+                <input type="text" placeholder="Course Code" data-label="Course Code:" value="${code}">
+                <input type="number" placeholder="Units" min="0" max="6" step="1" data-label="Credit Unit:" value="${units}">
+                <select data-label="Grade:">
+                    <option value="">Select Grade</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                </select>
+                <button class="btn btn-remove" onclick="removeCourse('${courseId}')">Remove</button>
+            `;
+
+      document.getElementById(`courses-${semesterId}`).appendChild(courseRow);
+    }
+    // Transcript Upload Logic
+    async function handleTranscriptUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const loadingBtn = document.getElementById('btn-transcript-label');
+      const originalText = loadingBtn.textContent;
+      loadingBtn.textContent = 'Processing...';
+      loadingBtn.style.opacity = '0.7';
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+
+        let fullText = '';
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const textContent = await page.getTextContent();
+          const pageText = textContent.items.map(item => item.str).join(' ');
+          fullText += pageText + '\n';
+        }
+
+        mapGradesFromTranscript(fullText);
+        alert('Grades mapped successfully!');
+        calculateCGPA(); // Auto-calculate after mapping
+      } catch (error) {
+        console.error('Error parsing Transcript PDF:', error);
+        alert('Error parsing Transcript PDF. Please ensure it is a valid PDF file.');
+      } finally {
+        loadingBtn.textContent = originalText;
+        loadingBtn.style.opacity = '1';
+        event.target.value = ''; // Reset input
+      }
+    }
+
+    function mapGradesFromTranscript(text) {
+      // Regex to find Course Code and Grade
+      // Based on screenshot: "ACC111 ... 2 A" or similar.
+      // The text extraction might put spaces between everything.
+      // Pattern: Course Code (3 letters + 3 digits) ... Grade (A-F)
+      // We need to be careful not to match random text.
+      // Let's look for: [CourseCode] ... [Grade]
+      // But "..." could be "Principles of Accounting I 2".
+      // So: [A-Z]{3}\d{3} (Course Code) followed by some text, then a Grade [A-F]
+
+      // Let's try to be more specific if possible. 
+      // In the table, Grade is usually after Credit Unit.
+      // Regex: ([A-Z]{3}\s?\d{3})\s+.*?\s+(\d)\s+([A-F])(?!\w)/gi;
+      // This assumes the order is Code -> Title -> Unit -> Grade
+
+      const gradeRegex = /([A-Z]{3}\s?\d{3})\s+.*?\s+(\d)\s+([A-F])(?!\w)/gi;
+      // (?!\w) ensures we don't match "A" in "Apple" if it was somehow parsed that way, 
+      // though the space before it helps.
+
+      const matches = [...text.matchAll(gradeRegex)];
+
+      if (matches.length === 0) {
+        // Fallback: maybe the unit isn't clearly captured or order is different.
+        // Try just Code ... Grade. But this is risky.
+        // Let's try to match the table row structure more loosely.
+        // Code (ACC111) ... Grade (A)
+        // We can iterate over all inputs in our DOM and try to find their grade in the text.
+        mapGradesBySearch(text);
+        return;
+      }
+
+      applyGrades(matches);
+    }
+
+    function mapGradesBySearch(text) {
+      // Alternative strategy: For each course in our list, search for it in the text
+      // and try to find the grade near it.
+      const courseRows = document.querySelectorAll('.course-row');
+      let mappedCount = 0;
+
+      courseRows.forEach(row => {
+        const inputs = row.querySelectorAll('input, select');
+        if (inputs.length < 4) return; // Header or invalid
+
+        const codeInput = inputs[1];
+        const gradeSelect = inputs[3];
+        const code = codeInput.value.replace(/\s/g, ''); // Remove spaces for search (ACC 111 -> ACC111)
+
+        if (!code) return;
+
+        // Regex to find this specific code and subsequent grade
+        // Look for Code ... Grade
+        // We assume Grade is a single letter A-F surrounded by spaces or at end of line
+        const specificRegex = new RegExp(`${code}.*?\\s([A-F])(?:\\s|$)`, 'i');
+        const match = text.match(specificRegex);
+
+        if (match) {
+          const grade = match[1].toUpperCase();
+          setGrade(gradeSelect, grade);
+          mappedCount++;
+        }
+      });
+
+      if (mappedCount === 0) {
+        alert('Could not extract grades. Please ensure the transcript format matches the expected layout.');
+      }
+    }
+
+    function applyGrades(matches) {
+      // Create a map of Code -> Grade
+      const gradeMap = {};
+      matches.forEach(match => {
+        // match[1] is Code (e.g. ACC 111), match[3] is Grade
+        const code = match[1].replace(/\s/g, '').toUpperCase();
+        const grade = match[3].toUpperCase();
+        gradeMap[code] = grade;
+      });
+
+      // Iterate over DOM and fill grades
+      const courseRows = document.querySelectorAll('.course-row');
+      courseRows.forEach(row => {
+        const inputs = row.querySelectorAll('input, select');
+        if (inputs.length < 4) return;
+
+        const codeInput = inputs[1];
+        const gradeSelect = inputs[3];
+        const code = codeInput.value.replace(/\s/g, '').toUpperCase();
+
+        if (gradeMap[code]) {
+          setGrade(gradeSelect, gradeMap[code]);
+        }
+      });
+    }
+
+    function setGrade(selectElement, grade) {
+      // Find the option with this grade and select it
+      for (let i = 0; i < selectElement.options.length; i++) {
+        if (selectElement.options[i].value === grade) {
+          selectElement.selectedIndex = i;
+          break;
+        }
+      }
+    }
+  </script>
+</body>
+
+</html>
